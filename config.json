@@ -1,0 +1,13 @@
+export interface Customer {
+  customerId: string;
+  notificationPreference: 'all' | 'urgent_only' | 'none';
+  blacklistedSenders: string[];
+  premiumMember: boolean;
+}
+
+export interface DeliveryEvent {
+  senderId: string;
+  eventType: 'dispatched' | 'out_for_delivery' | 'delivered' | 'failed';
+  urgent: boolean;
+  message: string;
+}

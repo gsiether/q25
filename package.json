@@ -1,0 +1,30 @@
+import { Customer, DeliveryEvent } from "./interface";
+
+/**
+ * Decides whether to send a notification to a customer
+ * based on their preferences and the delivery event.
+ *
+ * @param customer
+ * @param event
+ * @returns { boolean }
+ */
+export function deliveryNotification(customer: Customer, event: DeliveryEvent): boolean {
+  if (customer.notificationPreference === 'none') {
+    return false;
+  }
+  if (customer.blacklistedSenders.includes(event.senderId)) {
+    return false;
+  }
+  if (customer.notificationPreference === 'urgent_only' && !event.urgent) {
+    return false;
+  }
+  if (customer.premiumMember) {
+    if (event.eventType === 'dispatched' || event.eventType === 'out_for_delivery') {
+      return true;
+    }
+  }
+  if (event.eventType === 'delivered' || event.eventType === 'failed') {
+    return true;
+  }
+  return false;
+}
